@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erasmus+ Project Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff6b6b;
+            --accent: #6bcf7f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --highlight: #ffd166;
+            --purple: #9b59b6;
+            --blue: #3498db;
+            --teal: #1abc9c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #2c5282);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            padding: 1.2rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-body ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .card-body li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .card-body li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .documents::before { background-color: var(--primary); }
+        .documents .card-header { background-color: var(--primary); }
+        
+        .communication::before { background-color: var(--secondary); }
+        .communication .card-header { background-color: var(--secondary); }
+        
+        .traveling::before { background-color: var(--accent); }
+        .traveling .card-header { background-color: var(--accent); }
+        
+        .cultural::before { background-color: var(--highlight); }
+        .cultural .card-header { background-color: var(--highlight); color: #333; }
+        
+        .packing::before { background-color: var(--purple); }
+        .packing .card-header { background-color: var(--purple); }
+        
+        .dissemination::before { background-color: var(--blue); }
+        .dissemination .card-header { background-color: var(--blue); }
+        
+        .reimbursement::before { background-color: var(--teal); }
+        .reimbursement .card-header { background-color: var(--teal); }
+        
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+        
+        .info-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--highlight);
+        }
+        
+        .highlight {
+            background-color: var(--highlight);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background-color: #ffeaa7;
+            border-left: 4px solid #fdcb6e;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .hashtag {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Erasmus+ Project Guide</h1>
+        <p class="tagline">Your colorful roadmap to a successful youth exchange experience!</p>
+    </header>
+    
+    <div class="container">
+        <div class="cards-container">
+            <div class="card documents">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i> Documents
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>European health insurance card</li>
+                        <li>Physical tickets (if any)</li>
+                        <li>Online tickets with invoices</li>
+                        <li>Parental consent (if under 18)</li>
+                        <li>Participant Agreement</li>
+                        <li>School/university participation proof</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card communication">
+                <div class="card-header">
+                    <i class="fab fa-whatsapp"></i> Communication
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Minimum A2 English level required</li>
+                        <li>WhatsApp chat for Lithuanian group</li>
+                        <li>WhatsApp chat for all participants</li>
+                        <li>Facebook group for official information only</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card traveling">
+                <div class="card-header">
+                    <i class="fas fa-bus"></i> Traveling
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>€50 administrative fee</strong> (non-refundable)</li>
+                        <li>Tickets bought by organization or by you after approval</li>
+                        <li>We prefer bus, train, car (unless impractical)</li>
+                        <li>Most economical & eco-friendly options</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card cultural">
+                <div class="card-header">
+                    <i class="fas fa-globe-europe"></i> Cultural Evening
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Budget: <strong>max €10 per person</strong></li>
+                        <li>Include food, drinks, accessories, gifts</li>
+                        <li>Must be interactive - be more creative than AI!</li>
+                        <li>Include foreigners' countries in presentation</li>
+                        <li>Games, quizzes, songs, dances encouraged</li>
+                        <li>Mention dietary restrictions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card packing">
+                <div class="card-header">
+                    <i class="fas fa-suitcase"></i> Pack Your Backpack
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Weather-appropriate clothing</li>
+                        <li>Hiking shoes or flip-flops for sauna</li>
+                        <li>Comfortable apparel for daily activities</li>
+                        <li><strong>Towel (highly recommended)</strong></li>
+                        <li>Laptop (one per team usually enough)</li>
+                        <li>Valid passport/ID (6+ months validity)</li>
+                        <li><strong>Double-check info pack details!</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card dissemination">
+                <div class="card-header">
+                    <i class="fas fa-bullhorn"></i> Dissemination
+                </div>
+                <div class="card-body">
+                    <h3>Bare Minimum:</h3>
+                    <ul>
+                        <li>Physical presentation to a group</li>
+                        <li>5 photos required</li>
+                        <li>Social media post about your experience</li>
+                        <li>Google review of sending organization</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1rem;">For Extra Points:</h3>
+                    <ul>
+                        <li>Blog post</li>
+                        <li>Online presentation</li>
+                        <li>Interview</li>
+                        <li>Local newspaper/radio feature</li>
+                    </ul>
+                    
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        <strong>Warning:</strong> Failing to complete physical dissemination leads to blacklisting and no reimbursement!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card reimbursement">
+                <div class="card-header">
+                    <i class="fas fa-euro-sign"></i> Reimbursement
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Complete dissemination first</li>
+                        <li><strong>Your ticket = your money</strong> (no ticket, no money)</li>
+                        <li>Upload bus/train tickets to Google Drive</li>
+                        <li>If tickets bought for you, no reimbursement</li>
+                        <li>No deposit system</li>
+                        <li>Reimbursement after hosts send money</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2>Important Reminders</h2>
+            <p><span class="highlight">Read the info pack carefully</span> - it contains all the specific details for your project!</p>
+            
+            <div class="tip-box">
+                <p><strong>Pro Tip:</strong> Start preparing for your cultural evening early! Gathering materials and planning interactive activities takes time. Be creative and make it memorable!</p>
+            </div>
+            
+            <p>Remember to <span class="highlight">tag the organization</span> and use these hashtags in your dissemination posts:</p>
+            <div class="hashtags">
+                <span class="hashtag">#Erasmusplus</span>
+                <span class="hashtag">#Apglebkpasauli</span>
+                <span class="hashtag">#Youthexchange</span>
+                <span class="hashtag">#Trainingcourse</span>
+                <span class="hashtag">#Lithuania</span>
+                <span class="hashtag">#ProjectName</span>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <h3>Still have questions?</h3>
+        <p>Don't hesitate to contact us for clarification!</p>
+        <a href="mailto:contact@example.com" class="contact-btn">Contact Us</a>
+    </footer>
+    
+    <script>
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in');
+            });
+        });
+        
+        // Add CSS for fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .fade-in {
+                animation: fadeIn 0.5s ease forwards;
+                opacity: 0;
+            }
+            
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
